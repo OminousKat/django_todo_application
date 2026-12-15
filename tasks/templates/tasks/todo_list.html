@@ -1,0 +1,45 @@
+
+{% extends 'tasks/base.html' %}
+
+{% block title %}My Tasks{% endblock %}
+
+{% block content %}
+
+<h2>All Tasks</h2>
+<a href="{% url 'tasks:todo_create' %}">
+    + Add New Task
+</a>
+
+{% if todos %}
+
+    {% for todo in todos %}
+
+        <div class="task">
+
+            <h3>
+                <a href="{% url 'tasks:todo_detail' todo.pk %}">
+                    {{ todo.title }}
+                </a>
+            </h3>
+
+            {% if todo.completed %}
+                <p class="completed">Completed</p>
+            {% else %}
+                <p class="pending">Pending</p>
+            {% endif %}
+
+            <p>{{ todo.description|default:"No description provided." }}</p>
+
+            <small>Created: {{ todo.created_at }}</small>
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>No tasks available. Your todo list is currently empty.</p>
+
+{% endif %}
+
+{% endblock %}

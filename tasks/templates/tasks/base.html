@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Todo Application{% endblock %}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .task {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .completed {
+            color: green;
+        }
+
+        .pending {
+            color: orange;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>My Todo Application</h1>
+
+        <nav>
+            <a href="{% url 'tasks:todo_list' %}">Home</a>
+        </nav>
+
+        <hr>
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+</body>
+</html>
